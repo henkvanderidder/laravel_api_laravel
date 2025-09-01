@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Auth;
 
 class PostController extends Controller implements HasMiddleware
 {
@@ -36,6 +37,16 @@ class PostController extends Controller implements HasMiddleware
             'title' => 'required|max:255',
             "body" => 'required'
         ]);
+
+        // Get the currently authenticated user...
+        $user = Auth::user();
+
+        // Get the currently authenticated user's ID...
+        $id = Auth::id();
+
+        print_r($user);
+        //$user_id = Auth::user()->id; 
+        echo "user_id: $id \n";
 
         // Put in database
         $post = $request->user()->posts()->create($fields);
